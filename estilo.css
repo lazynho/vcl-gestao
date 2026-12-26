@@ -130,7 +130,6 @@ footer p { margin:0 0 8px; }
 .prats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; justify-items:center; }
 .prat { display:grid; grid-template-columns:auto auto; gap:8px 10px; align-items:end; justify-items:center; } .prat .pd { width:64px; height:64px; }
 .prat b { grid-column:1/-1; } .nivel { width:20px; height:130px; border-radius:10px; background:#e9eff1; display:flex; align-items:flex-end; overflow:hidden; } .nivel span { width:100%; border-radius:10px; }
-.caixa { width:100%; height:auto; display:block; font-family:inherit; }
 .aviso { color:var(--sec); font-size:.88rem; margin:12px 0 0; }
 .rede { display:flex; align-items:center; justify-content:center; margin-top:22px; }
 .no { width:210px; background:#fff; border:2px solid #2f8f62; border-radius:18px; padding:20px 12px; text-align:center; } .no .ic { font-size:34px; color:var(--petroleo); display:block; margin:0 auto 4px; } .no b { display:block; margin-bottom:8px; font-size:1.1rem; } .no.prep { border:2px dashed var(--ouro); }
@@ -247,3 +246,9 @@ body { word-spacing:.04em; } h1, h2, h3 { word-spacing:.1em; }
 .ext .vc { position:relative; } .ext .vc .num { position:absolute; left:-12px; top:-12px; box-shadow:0 0 0 3px #fff; }
 @media (max-width:980px) { .anuncio { grid-template-columns:minmax(0,1fr); gap:28px; } .print { max-width:523px; margin:0 auto; } .ext-lado { min-height:0; } #ext-dicas { padding-right:96px; } .ext .vc { margin-top:-72px; } }
 @media (max-width:600px) { .anuncio { gap:22px; padding:18px 14px; } .print .num { right:-6px; } #ext-dicas p { font-size:1rem; } }
+
+/* Fluxo de caixa: a falta de dinheiro em destaque (caixa cheia, alerta e listras, nunca só a cor) */
+.cena.larga { grid-column:1/-1; } .cx-pc, .cx-cel { display:block; width:100%; height:auto; font-family:inherit; } .cx-cel { display:none; }
+.caixa-leg { display:flex; flex-wrap:wrap; gap:6px 24px; margin:0 0 14px; color:var(--sec); font-size:.95rem; } .caixa-leg span { display:flex; align-items:center; gap:8px; }
+.caixa-leg i { width:30px; border-top:5px solid var(--petroleo); } .caixa-leg .est { border-top:4px dashed var(--ouro); } .caixa-leg .falta { height:16px; border:0; border-radius:4px; background:repeating-linear-gradient(135deg,#e3a3ab 0 4px,#f6dcdf 4px 9px); }
+@media (max-width:600px) { .cx-pc { display:none; } .cx-cel { display:block; } }
