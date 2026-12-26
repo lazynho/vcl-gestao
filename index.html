@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCL Gestão de Lucro: saiba quanto sobra em cada venda</title>
+<meta name="description" content="Programa de gestão para vendedores de marketplace: lucro real por venda, pedidos por etapa, estoque, repasses e promoções.">
+<link rel="canonical" href="https://vclgestao.com.br/">
+<meta property="og:title" content="VCL Gestão de Lucro: saiba quanto sobra em cada venda">
+<meta property="og:description" content="Programa de gestão para vendedores de marketplace: lucro real por venda, pedidos por etapa, estoque, repasses e promoções.">
+<meta property="og:image" content="https://vclgestao.com.br/icone-512.png">
+<meta property="og:url" content="https://vclgestao.com.br/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#104958">
+<link rel="icon" href="icone-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preload" href="fonte/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-venda" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></symbol><symbol id="i-comissao" viewBox="0 0 24 24"><path d="M5 19 19 5"/><circle cx="7.5" cy="7.5" r="2.7"/><circle cx="16.5" cy="16.5" r="2.7"/></symbol><symbol id="i-frete" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/></symbol><symbol id="i-imposto" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></symbol><symbol id="i-ads" viewBox="0 0 24 24"><path d="M4 10v4h4l9 5V5L8 10zM20.5 9.5v5M7 14l1.5 6H11l-1-5"/></symbol><symbol id="i-produto" viewBox="0 0 24 24"><path d="M9.500 3h5v4l3 3v11h-11V10l3-3zM6.500 13.500h11"/></symbol><symbol id="i-embalagem" viewBox="0 0 24 24"><path d="m3 7.500 9-4.500 9 4.500v9L12 21l-9-4.500zM3 7.500l9 4.500 9-4.500M12 12v9"/></symbol><symbol id="i-lucro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .8-3 2.200 0 3.200 6 1.500 6 4.600 0 1.400-1.300 2.200-3 2.200-1.400 0-2.500-.5-3-1.500M12 5.500v13"/></symbol><symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0zM10 20v-5h4v5"/></symbol><symbol id="i-pago" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6 15h4"/></symbol><symbol id="i-separar" viewBox="0 0 24 24"><path d="M8 4h8v3H8zM8 5.500H5V21h14V5.500h-3M8.500 12l1.500 1.500 2.500-3M14.500 12h1.500M8.500 17h7.500"/></symbol><symbol id="i-certo" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol><symbol id="i-nao" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 21h4"/></symbol><symbol id="i-nota" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14.500 3v4.500H19M9 12h7M9 16h7"/></symbol><symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/></symbol><symbol id="i-promo" viewBox="0 0 24 24"><path d="M12 2.500 14.300 5l3.300-.5.6 3.300 3 1.600-1.500 3 1.500 3-3 1.600-.6 3.300-3.300-.5L12 22l-2.300-2.200-3.300.5-.6-3.300-3-1.600 1.500-3-1.500-3 3-1.600.6-3.300 3.300.5zM9 15l6-6"/></symbol><symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></symbol><symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol></svg>
+<a class="pular" href="#funcoes">Pular para o conteúdo</a>
+<header class="topo" id="inicio">
+  <div class="largura barra">
+    <a href="#inicio"><img src="logo-horizontal-claro.svg" alt="VCL Gestão de Lucro: início" width="1990" height="740"></a>
+    <nav aria-label="Principal"><a href="#funcoes">O que faz</a><a href="#calculadora">Calculadora</a><a href="#empresa">Contato</a></nav>
+  </div>
+  <div class="largura capa">
+    <div>
+      <h1>Vendeu R$ 100.<br><span>Quanto sobrou?</span></h1>
+      <p>O VCL mostra o lucro real da sua loja.</p>
+      <a class="botao" href="#calculadora">Calcular o meu lucro</a>
+    </div>
+    <div class="foto"><img src="foto-topo.webp" alt="Dona de loja online trabalhando no notebook, com caixas de pedidos ao fundo" width="1200" height="900" fetchpriority="high">
+      <div class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lucro"/></svg><span>Sobrou<b>R$ 21,85</b></span></div></div>
+  </div>
+</header>
+<main>
+  <section class="largura" id="conta">
+    <h2>Para onde foram os R$ 100?</h2>
+    <figure class="queda" role="img" aria-label="Exemplo: de uma venda de R$ 100,00 saem comissão, frete, imposto, publicidade, produto e embalagem, e sobram R$ 21,85 de lucro.">
+      <div class="q v" style="--k:0"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-venda"/></svg><span class="qn">Venda</span><span class="qt"><span style="left:0%;width:100%"></span></span><b>R$ 100</b></div>
+      <div class="q " style="--k:1"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-comissao"/></svg><span class="qn">Comissão</span><span class="qt"><span style="left:88%;width:12%"></span></span><b>− 12,00</b></div>
+      <div class="q " style="--k:2"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-frete"/></svg><span class="qn">Frete</span><span class="qt"><span style="left:71.85%;width:16.15%"></span></span><b>− 16,15</b></div>
+      <div class="q " style="--k:3"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-imposto"/></svg><span class="qn">Imposto</span><span class="qt"><span style="left:65.85%;width:6%"></span></span><b>− 6,00</b></div>
+      <div class="q " style="--k:4"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ads"/></svg><span class="qn">Publicidade</span><span class="qt"><span style="left:63.85%;width:2%"></span></span><b>− 2,00</b></div>
+      <div class="q " style="--k:5"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-produto"/></svg><span class="qn">Produto</span><span class="qt"><span style="left:23.85%;width:40%"></span></span><b>− 40,00</b></div>
+      <div class="q " style="--k:6"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-embalagem"/></svg><span class="qn">Embalagem</span><span class="qt"><span style="left:21.85%;width:2%"></span></span><b>− 2,00</b></div>
+      <div class="q l" style="--k:7"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lucro"/></svg><span class="qn">Sobrou</span><span class="qt"><span style="left:0%;width:21.85%"></span></span><b>R$ 21,85</b></div>
+    </figure>
+    <p class="aviso">Exemplo de uma venda no Mercado Livre.</p>
+  </section>
+
+  <section class="largura passos" aria-label="Como funciona">
+    <div><span class="bola"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loja"/></svg></span><b>Conecte sua loja</b></div>
+    <span class="seta" aria-hidden="true"></span>
+    <div><span class="bola marca"><img src="icone.svg" alt="" width="96" height="96"></span><b>O VCL faz as contas</b></div>
+    <span class="seta" aria-hidden="true"></span>
+    <div><span class="bola ouro"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lucro"/></svg></span><b>Você vê o lucro</b></div>
+  </section>
+
+  <section class="largura" id="funcoes">
+    <h2>Tudo da sua loja, fácil de ver</h2>
+    <div class="cenas">
+    <article class="cena ">
+      <h3>Qual produto dá lucro?</h3><p>Veja quem ganha e quem perde.</p>
+      <div role="img" aria-label="Exemplo: três produtos com lucro e um com prejuízo"><div class="ln"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#f5ecd8"/><rect x="20" y="7" width="8" height="8" rx="2" fill="#3b2a18"/><path d="M17 19c0-3 3-4 3-4h8s3 1 3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#a8702a"/><rect x="17" y="24" width="14" height="11" fill="#fff"/><path d="M24 26c3 3 2.500 6 0 6.500-2.500-.5-3-3.500 0-6.500z" fill="#c1a264"/></svg><span class="trilho"><span class="bom" style="width:92%"></span></span><b class="bomt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg>R$ 18</b></div><div class="ln"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e6eff1"/><rect x="10" y="14" width="28" height="8" rx="3" fill="#104958"/><path d="M12 22h24v13a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z" fill="#fff" stroke="#9fb9c0"/><path d="M18 31h12" stroke="#c1a264" stroke-width="3" stroke-linecap="round"/></svg><span class="trilho"><span class="bom" style="width:56%"></span></span><b class="bomt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg>R$ 11</b></div><div class="ln"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e4f1e6"/><rect x="9" y="20" width="30" height="18" rx="7" fill="#6fa97a"/><rect x="15" y="25" width="18" height="8" rx="4" fill="#a9d1b0"/><circle cx="15" cy="13" r="3.500" fill="#fff" stroke="#6fa97a"/><circle cx="24" cy="10" r="2.500" fill="#fff" stroke="#6fa97a"/></svg><span class="trilho"><span class="bom" style="width:31%"></span></span><b class="bomt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg>R$ 6</b></div><div class="ln"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fbe9df"/><path d="M24 7c4 5 3 9 0 9s-4-4 0-9z" fill="#e39a3b"/><path d="M24 15v6" stroke="#3b2a18" stroke-width="2"/><rect x="13" y="20" width="22" height="21" rx="4" fill="#d98b6a"/><rect x="13" y="27" width="22" height="8" fill="#fff"/></svg><span class="trilho"><span class="ruim" style="width:22%"></span></span><b class="ruimt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nao"/></svg>− R$ 4</b></div></div>
+    </article>
+    <article class="cena ">
+      <h3>O que enviar hoje?</h3><p>Cada pedido na etapa certa.</p>
+      <div class="etapas" role="img" aria-label="Exemplo: 12 pedidos pagos, 8 para separar, 5 conferidos e 3 na coleta"><div><span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pago"/></svg><em>12</em></span><b>Pago</b></div><div><span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-separar"/></svg><em>8</em></span><b>Separar</b></div><div><span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-embalagem"/></svg><em>5</em></span><b>Conferir</b></div><div><span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-frete"/></svg><em>3</em></span><b>Coleta</b></div></div><div class="pacotes" aria-hidden="true"><span><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#f5ecd8"/><rect x="20" y="7" width="8" height="8" rx="2" fill="#3b2a18"/><path d="M17 19c0-3 3-4 3-4h8s3 1 3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#a8702a"/><rect x="17" y="24" width="14" height="11" fill="#fff"/><path d="M24 26c3 3 2.500 6 0 6.500-2.500-.5-3-3.500 0-6.500z" fill="#c1a264"/></svg><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg></span><span><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e6eff1"/><rect x="10" y="14" width="28" height="8" rx="3" fill="#104958"/><path d="M12 22h24v13a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z" fill="#fff" stroke="#9fb9c0"/><path d="M18 31h12" stroke="#c1a264" stroke-width="3" stroke-linecap="round"/></svg><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg></span><span><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e4f1e6"/><rect x="9" y="20" width="30" height="18" rx="7" fill="#6fa97a"/><rect x="15" y="25" width="18" height="8" rx="4" fill="#a9d1b0"/><circle cx="15" cy="13" r="3.500" fill="#fff" stroke="#6fa97a"/><circle cx="24" cy="10" r="2.500" fill="#fff" stroke="#6fa97a"/></svg><svg class="ic ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg></span><i></i><span class="cx"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-embalagem"/></svg></span></div>
+    </article>
+    <article class="cena ">
+      <h3>Vale entrar na promoção?</h3><p>A resposta antes de baixar o preço.</p>
+      <div class="promos" role="img" aria-label="Exemplo: a R$ 49 a promoção dá lucro de R$ 6; a R$ 42 dá prejuízo de R$ 1"><div class="sim"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#f5ecd8"/><rect x="20" y="7" width="8" height="8" rx="2" fill="#3b2a18"/><path d="M17 19c0-3 3-4 3-4h8s3 1 3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#a8702a"/><rect x="17" y="24" width="14" height="11" fill="#fff"/><path d="M24 26c3 3 2.500 6 0 6.500-2.500-.5-3-3.500 0-6.500z" fill="#c1a264"/></svg><s>R$ 59</s><strong>R$ 49</strong><b><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-certo"/></svg>Lucro R$ 6</b></div><div class="nao"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#f5ecd8"/><rect x="20" y="7" width="8" height="8" rx="2" fill="#3b2a18"/><path d="M17 19c0-3 3-4 3-4h8s3 1 3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#a8702a"/><rect x="17" y="24" width="14" height="11" fill="#fff"/><path d="M24 26c3 3 2.500 6 0 6.500-2.500-.5-3-3.500 0-6.500z" fill="#c1a264"/></svg><s>R$ 59</s><strong>R$ 42</strong><b><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nao"/></svg>Perde R$ 1</b></div></div>
+    </article>
+    <article class="cena ">
+      <h3>Recebeu tudo?</h3><p>O VCL acha a diferença.</p>
+      <div class="colunas" role="img" aria-label="Exemplo: deveria entrar R$ 720 e entraram R$ 650; faltam R$ 70"><div><b>R$ 720</b><span style="height:150px"></span><em>Deveria entrar</em></div><div><b>R$ 650</b><span class="falta" style="height:26px">Faltam R$ 70</span><span class="veio" style="height:120px"></span><em>Entrou</em></div></div>
+    </article>
+    <article class="cena ">
+      <h3>O que vai acabar?</h3><p>Aviso antes de faltar estoque.</p>
+      <div class="prats" role="img" aria-label="Exemplo: estoque para 45 dias, 18 dias e 3 dias"><div class="prat"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e6eff1"/><rect x="10" y="14" width="28" height="8" rx="3" fill="#104958"/><path d="M12 22h24v13a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z" fill="#fff" stroke="#9fb9c0"/><path d="M18 31h12" stroke="#c1a264" stroke-width="3" stroke-linecap="round"/></svg><span class="nivel"><span class="bom" style="height:90%"></span></span><b class="bomt">45 dias</b></div><div class="prat"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#e4f1e6"/><rect x="9" y="20" width="30" height="18" rx="7" fill="#6fa97a"/><rect x="15" y="25" width="18" height="8" rx="4" fill="#a9d1b0"/><circle cx="15" cy="13" r="3.500" fill="#fff" stroke="#6fa97a"/><circle cx="24" cy="10" r="2.500" fill="#fff" stroke="#6fa97a"/></svg><span class="nivel"><span class="medio" style="height:45%"></span></span><b class="mediot">18 dias</b></div><div class="prat"><svg viewBox="0 0 48 48" class="pd" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#f5ecd8"/><rect x="20" y="7" width="8" height="8" rx="2" fill="#3b2a18"/><path d="M17 19c0-3 3-4 3-4h8s3 1 3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#a8702a"/><rect x="17" y="24" width="14" height="11" fill="#fff"/><path d="M24 26c3 3 2.500 6 0 6.500-2.500-.5-3-3.500 0-6.500z" fill="#c1a264"/></svg><span class="nivel"><span class="ruim" style="height:12%"></span></span><b class="ruimt">3 dias</b></div></div>
+    </article>
+    <article class="cena ">
+      <h3>Vai faltar dinheiro?</h3><p>Veja o saldo dos próximos dias.</p>
+      <svg class="caixa" viewBox="0 0 440 210" role="img" aria-label="Exemplo: o saldo cai até quase zero no dia 20 e depois volta a subir"><path d="M10 172H430" stroke="#b9c6cb" stroke-width="2"/><path d="M14 60C60 40 90 66 130 84S200 150 246 160 320 120 350 86 400 48 426 40V172H14z" fill="#e6eff1"/><path d="M14 60C60 40 90 66 130 84S200 150 246 160 320 120 350 86 400 48 426 40" fill="none" stroke="#104958" stroke-width="5" stroke-linecap="round"/><circle cx="246" cy="160" r="9" fill="#A8101F" stroke="#fff" stroke-width="3"/><path d="M246 146V92" stroke="#A8101F" stroke-width="2" stroke-dasharray="4 4"/><rect x="186" y="50" width="120" height="42" rx="21" fill="#A8101F"/><text x="246" y="77" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Atenção</text><g font-size="17" fill="#50606a"><text x="14" y="198">hoje</text><text x="246" y="198" text-anchor="middle">dia 20</text><text x="426" y="198" text-anchor="end">dia 30</text></g></svg>
+    </article>
+    </div>
+    <p class="aviso">Telas simplificadas, com números de exemplo.</p>
+  </section>
+
+  <section class="largura" id="marketplaces">
+    <h2>Suas vendas em um lugar só</h2>
+    <div class="rede" role="img" aria-label="Mercado Livre conectado ao VCL. TikTok Shop em preparação. Shopee e SHEIN em breve.">
+      <div class="no"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loja"/></svg><b>Mercado Livre</b><span class="selo ok">Conectado</span></div>
+      <i class="fio"></i>
+      <img src="icone.svg" alt="" width="120" height="120">
+      <i class="fio prep"></i>
+      <div class="vindo">
+        <div class="no prep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loja"/></svg><b>TikTok Shop</b><span class="selo">Em preparação</span></div>
+        <div class="no prep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loja"/></svg><b>Shopee</b><span class="selo">Em breve</span></div>
+        <div class="no prep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-loja"/></svg><b>SHEIN</b><span class="selo">Em breve</span></div>
+      </div>
+    </div>
+    <p class="seguro"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cadeado"/></svg>Conexão oficial, só com a sua autorização. Nunca pedimos a senha da loja.</p>
+  </section>
+
+  <section class="largura" id="calculadora">
+    <h2>Quanto sobra na sua venda?</h2>
+    <p class="intro">Grátis e sem cadastro, com as tarifas do Mercado Livre.</p>
+    <div class="calc">
+  <form id="calc" onsubmit="return false">
+    <div class="largo opcoes">
+      <label><input type="radio" name="modo" value="preco" checked> Quanto eu ganho?</label>
+      <label><input type="radio" name="modo" value="margem"> Por quanto devo vender?</label>
+      <label><input type="checkbox" id="kit"> Vender em kit (2 ou mais unidades juntas)</label>
+    </div>
+    <label class="so-kit">Unidades no kit<input id="qtd" type="number" min="2" max="100" step="1" value="2"></label>
+    <label class="so-preco"><span id="t-preco">Preço de venda (R$)</span><input id="preco" type="number" min="0" step="0.01" value="100"></label>
+    <label class="so-margem">Margem desejada (%)<input id="margem" type="number" min="0" max="99" step="0.1" value="20"></label>
+    <label><span id="t-custo">Custo do produto (R$)</span><input id="custo" type="number" min="0" step="0.01" value="40"></label>
+    <label>Comissão do ML (%)<input id="comissao" type="number" min="0" step="0.1" value="12"></label>
+    <label>Peso do pacote pronto (g)<input id="peso" type="number" min="1" max="30000" step="1" value="400"></label>
+    <details class="largo"><summary>Mais ajustes: frete, imposto, publicidade e embalagem</summary><div class="campos">
+    <label>Frete pago por você (R$)<input id="frete" type="number" min="0" step="0.01" placeholder="vazio = pela tabela"></label>
+    <label>Tarifa fixa (R$)<input id="tarifa" type="number" min="0" step="0.01" value="0"></label>
+    <label>Imposto (%)<input id="imposto" type="number" min="0" step="0.1" value="6"></label>
+    <label>Publicidade (%)<input id="ads" type="number" min="0" step="0.1" value="2"></label>
+    <label>Embalagem e outros (R$)<input id="outros" type="number" min="0" step="0.01" value="2"></label>
+    </div></details>
+  </form>
+  <div aria-live="polite">
+    <p id="erro" class="nota ruim" hidden></p>
+    <div id="saida">
+      <div class="fatias" id="fatias" role="img"></div>
+      <ul class="legenda" id="legenda"></ul>
+      <div class="resultado">
+        <div class="metrica so-margem"><span>Venda por</span><strong id="r-preco"></strong></div>
+        <div class="metrica"><span>Repasse do ML</span><strong id="r-repasse"></strong></div>
+        <div class="metrica" id="m-lucro"><span id="t-lucro">Lucro</span><strong id="r-lucro"></strong></div>
+        <div class="metrica"><span>Margem</span><strong id="r-margem"></strong></div>
+        <div class="metrica"><span>Retorno sobre o custo</span><strong id="r-roi"></strong></div>
+      </div>
+      <p id="r-dica" class="nota" hidden></p>
+      <p id="r-kit" class="nota" hidden></p>
+    </div>
+  </div>
+  <details class="como"><summary>Como a conta é feita</summary>
+      <p id="r-contas" class="sec"></p>
+  <p class="sec">Sem o frete digitado, a calculadora usa a <a href="https://www.mercadolivre.com.br/ajuda/40538">tabela do Mercado Livre</a>
+  consultada em 22/12/2026, para produto novo enviado por Full, Coleta ou Agência, com reputação verde, MercadoLíder ou sem reputação.
+  Caixa grande e leve pode pagar como se pesasse mais. A comissão depende da categoria: de 10% a 14% no Clássico e de 15% a 19% no Premium.
+  O kit paga a mesma comissão e um envio só. O valor final aparece ao criar o anúncio.</p>
+  </details>
+    </div>
+  </section>
+
+  <section class="largura" aria-labelledby="t-breve">
+    <h2 id="t-breve">Chegando</h2>
+    <div class="breve">
+      <div><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nota"/></svg><b>Nota fiscal</b><span class="selo">Em teste</span></div>
+      <div><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-etiqueta"/></svg><b>Etiqueta de envio</b><span class="selo">Em teste</span></div>
+      <div><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-promo"/></svg><b>Entrar em promoções</b><span class="selo">Em preparação</span></div>
+      <div><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pessoas"/></svg><b>Acesso para outras lojas</b><span class="selo">Em preparação</span></div>
+    </div>
+  </section>
+
+  <section class="largura" id="empresa">
+    <div class="empresa">
+      <img src="foto-empresa.webp" alt="Mãos embalando frascos em uma caixa de papelão" width="960" height="720" loading="lazy">
+      <div>
+        <h2>Feito por quem vende todo dia</h2>
+        <p>O VCL Gestão de Lucro é um sistema de gestão para vendedores de marketplace, feito pela Vegetal Clare. Hoje está em fase de testes na nossa própria loja.</p>
+        <div class="contato"><a class="zap" href="https://wa.me/5511943776485?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20VCL%20Gest%C3%A3o%20de%20Lucro." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 4.700 16A8.700 8.700 0 1 1 8 19.300z"/><path d="M8.800 8.200c-.6 3.600 3.400 7.600 7 7l.4-1.900-2.100-1-.9.9c-1.100-.5-1.900-1.300-2.400-2.400l.9-.9-1-2.100z" fill="currentColor" stroke-width=".8"/></svg>WhatsApp</a><a class="mail" href="mailto:vegetalclare@gmail.com?subject=VCL%20Gest%C3%A3o%20de%20Lucro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg>vegetalclare@gmail.com</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="largura">
+  <p>VEGETAL CLARE · CNPJ 40.257.433/0001-41 · <a href="privacidade.html">Política de Privacidade</a></p>
+</div></footer>
+<script src="calculadora.js"></script>
+</body>
+</html>
