@@ -252,3 +252,5 @@ body { word-spacing:.04em; } h1, h2, h3 { word-spacing:.1em; }
 .caixa-leg { display:flex; flex-wrap:wrap; gap:6px 24px; margin:0 0 14px; color:var(--sec); font-size:.95rem; } .caixa-leg span { display:flex; align-items:center; gap:8px; }
 .caixa-leg i { width:30px; border-top:5px solid var(--petroleo); } .caixa-leg .est { border-top:4px dashed var(--ouro); } .caixa-leg .falta { height:16px; border:0; border-radius:4px; background:repeating-linear-gradient(135deg,#e3a3ab 0 4px,#f6dcdf 4px 9px); }
 @media (max-width:600px) { .cx-pc { display:none; } .cx-cel { display:block; } }
+
+.tela { display:block; border:1px solid var(--borda); border-radius:12px; overflow:hidden; background:#f4f6f8; } .tela img { display:block; width:100%; height:auto; }
