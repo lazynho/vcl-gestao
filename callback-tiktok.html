@@ -30,7 +30,7 @@
 </div></footer>
 <script>
   // O TikTok Shop devolve aqui ?code=...&state=... depois da autorização.
-  // Esta página só repassa esses dados para o programa no computador do vendedor. Eles saem do endereço, para não ficar no histórico.
+  // Esta página só repassa esses dados para o programa que fez o pedido. Eles saem do endereço, para não ficar no histórico.
   const q = new URLSearchParams(location.search), msg = document.getElementById("msg");
   if (location.search) history.replaceState(null, "", location.pathname);
   const codigo = q.get("code");
@@ -38,7 +38,8 @@
     msg.textContent = "A autorização não foi concluída. Você pode fechar esta página e tentar de novo no programa.";
   } else if (codigo && q.get("state")) {
     msg.textContent = "Aguarde, levando você de volta ao programa...";
-    const destino = new URL("http://localhost:5080/auth/tiktok/callback");
+    // "net-" no começo: o pedido saiu do VCL na internet. Sem isso, saiu do programa instalado no computador.
+    const destino = new URL((q.get("state").startsWith("net-") ? "https://painel.vclgestao.com.br" : "http://localhost:5080") + "/auth/tiktok/callback");
     destino.searchParams.set("code", codigo);
     destino.searchParams.set("state", q.get("state"));
     location.replace(destino.toString());
